@@ -1,0 +1,58 @@
+<div class="toolbar">
+  <div class="switcher">
+    <%= link_to "события", events_path, class: "switcher__tab" %>
+    <%= link_to "компании", groups_path, class: "switcher__tab switcher__tab--active" %>
+  </div>
+
+  <%= form_with url: groups_path, method: :get, data: { turbo_frame: "groups_list", turbo_action: "advance" }, class: "filters" do |f| %>
+    <%= hidden_field_tag :q, params[:q] if params[:q].present? %>
+
+    <%= link_to "✕", groups_path, class: "filter-reset", style: "display: inline-flex; align-items: center; justify-content: center;" %>
+
+    <%= f.select :size,
+          options_for_select([
+            ["любой размер", ""],
+            ["до 200 участников", "small"],
+            ["200–450 участников", "medium"],
+            ["более 450 участников", "large"]
+          ], params[:size]),
+          {},
+          class: "filter-select",
+          onchange: "this.form.requestSubmit()" %>
+
+    <%= f.select :city,
+          options_for_select([
+            ["любой город", ""],
+            ["Москва", "Москва"],
+            ["Санкт-Петербург", "Санкт-Петербург"]
+          ], params[:city]),
+          {},
+          class: "filter-select",
+          onchange: "this.form.requestSubmit()" %>
+  <% end %>
+</div>
+
+<%= turbo_frame_tag "groups_list" do %>
+  <% if @groups.any? %>
+    <div class="grid-3">
+      <% @groups.each do |group| %>
+        <article class="group-card">
+          <div class="group-card__cover"></div>
+          <div>
+            <div class="group-card__city">
+              <%= group.city %> ★ <%= group.rating.to_s.tr(".", ",") %>
+            </div>
+            <%= link_to group.title, group_path(group), data: { turbo_frame: "_top" } %> <h3 class="group-card__title"><%= group.title %></h3> %>
+            <p class="group-card__desc"><%= truncate(group.description, length: 90) %></p>
+            <div class="participants">
+              <div class="avatars"><span></span><span></span><span></span></div>
+              <span><%= group.members_count %> участников</span>
+            </div>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="event-card__meta">Компаний по выбранным параметрам не найдено.</p>
+  <% end %>
+<% end %>

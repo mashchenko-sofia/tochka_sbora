@@ -1,0 +1,50 @@
+<section class="hero">
+  <h1 class="hero__title">
+    <span class="wavy-underline">Найди свою</span><br>
+    <span class="wavy-underline">компанию</span>
+  </h1>
+  <p class="hero__subtitle">
+    События, которые создают и вспоминают вместе. Выбери встречу, позови друзей и сохрани лучшие моменты в общей ленте.
+  </p>
+  <%= link_to "Присоединиться", events_path, class: "btn btn--outline-coral" %>
+</section>
+
+<section class="organizer-banner">
+  <h2 class="organizer-banner__title">Собираешь людей?<br>Мы поможем</h2>
+  <p class="organizer-banner__text">
+    Создай событие за пару минут, получи страницу с афишей, регистрацией и лентой. Гости сами наполнят её воспоминаниями.
+  </p>
+  <%= link_to "Создать событие", new_event_path, class: "btn btn--outline-coral" %>
+</section>
+
+<section>
+  <h2 class="section-title" style="margin-bottom: 4px;">Как это работает</h2>
+  <p class="event-card__meta">От афиши до общих воспоминаний</p>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-card__title">1. Найди</div>
+      <div class="step-card__text">Выбери событие по интересам, месту и дате. Смотри, кто уже идёт.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-card__title">3. Проживи</div>
+      <div class="step-card__text">Приходи и наслаждайся встречей. Забудь о телефоне, пока интересно.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-card__title">2. Собери</div>
+      <div class="step-card__text">Позови друзей или найди компанию прямо в событии. Договаривайтесь о времени, месте и задачах в одном месте.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-card__title">4. Вспомни</div>
+      <div class="step-card__text">Загружай фото и видео в общую ленту события, пиши впечатления и ставь реакции. Всё остаётся с вами.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-bottom">
+  <div>
+    <h2 style="color: var(--coral); font-size: 26px; font-weight: 700;">Идёшь с нами?</h2>
+    <p class="event-card__meta">Найди событие, зови друзей и собирай свои воспоминания.</p>
+  </div>
+  <%= link_to "Уже иду!", events_path, class: "btn btn--outline-coral" %>
+</section>

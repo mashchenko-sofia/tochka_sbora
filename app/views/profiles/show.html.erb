@@ -1,0 +1,82 @@
+<section class="profile-head">
+  <div class="profile-head__left">
+    <div class="profile-avatar-box">
+      <div class="profile-avatar"></div>
+      <button class="btn btn--outline-coral">Сменить</button>
+    </div>
+
+    <div>
+      <h1 class="profile-name"><%= @user.try(:name).presence || "Аня Смирнова" %></h1>
+      <div class="profile-sub"><%= @user.try(:phone).presence || @user.email_address %></div>
+      <div class="profile-sub"><%= @user.try(:city).presence || "Москва" %> · с нами с <%= l(@user.created_at, format: "%B %Y") %></div>
+
+      <p class="profile-bio">Ищу компанию на настолки</p>
+
+      <div class="tags-list">
+        <% %w[настолки прогулки кофе кино].each do |tag| %>
+          <span class="tag-pill"><%= tag %></span>
+        <% end %>
+      </div>
+
+      <div class="profile-stats"><strong>18</strong> событий посетил</div>
+    </div>
+  </div>
+
+  <div class="profile-actions">
+    <button class="btn btn--outline-coral">Редактировать</button>
+    <button class="btn btn--coral">Поделиться</button>
+  </div>
+</section>
+
+<div class="progress-box">
+  <span>Профиль готов на 90%</span>
+  <div class="progress-bar">
+    <div class="progress-bar__fill" style="width: 90%;"></div>
+  </div>
+  <a href="#">Добавь почту и аватарку</a>
+</div>
+
+<section style="margin-bottom: 36px;">
+  <h2 class="section-title">Ближайшие события</h2>
+  <div class="grid-3">
+    <% 3.times do %>
+      <div class="mini-card">
+        <div class="mini-card__cover"></div>
+        <div>
+          <h4 style="font-size: 15px; font-weight: 600;">Настолки на крыше</h4>
+          <div class="event-card__meta">сб 19:00</div>
+          <div class="participants" style="margin-top: 8px;">
+            <div class="avatars"><span></span><span></span></div>
+            <span>9 участников</span>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Мои компании</h2>
+  <div class="grid-4">
+    <% ["Клуб настолок", "Кино по средам", "Языки", "Клуб настолок"].each do |title| %>
+      <div class="mini-card">
+        <div class="mini-card__cover mini-card__cover--sm"></div>
+        <div>
+          <div style="font-size: 14px; font-weight: 600;"><%= title %></div>
+          <div class="event-card__meta">9 участников</div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<div class="profile-tabs">
+  <div class="profile-tabs__left">
+    <a href="#">Сохраненное</a>
+    <a href="#">Приватность</a>
+    <a href="#">Уведомления</a>
+    <a href="#">Безопасность</a>
+  </div>
+  <a href="#">Настройки</a>
+</div>
+

@@ -1,0 +1,25 @@
+<div class="auth-card">
+  <h1 class="section-title" style="text-align: center;">Вход в Точку сбора</h1>
+
+  <% if flash[:alert] %>
+    <div class="privacy-notice" style="margin-bottom: 16px; text-align: center;"><%= flash[:alert] %></div>
+  <% end %>
+
+  <%= form_with url: session_path do |form| %>
+    <div class="form-group">
+      <%= form.label :email_address, "Email", class: "form-label" %>
+      <%= form.email_field :email_address, required: true, autofocus: true, placeholder: "anya@tochka-sbora.ru", class: "form-input" %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :password, "Пароль", class: "form-label" %>
+      <%= form.password_field :password, required: true, placeholder: "••••••••", class: "form-input" %>
+    </div>
+
+    <%= form.submit "Войти", class: "btn btn--coral btn--full", style: "margin-top: 8px; padding: 10px;" %>
+  <% end %>
+
+  <div style="text-align: center; margin-top: 16px; font-size: 13px;">
+    Нет аккаунта? <%= link_to "Зарегистрироваться", new_registration_path, style: "color: var(--coral); text-decoration: underline;" %>
+  </div>
+</div>

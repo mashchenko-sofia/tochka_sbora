@@ -1,0 +1,75 @@
+<div class="event-hero-banner"></div>
+
+<div class="event-header">
+  <div>
+    <h1 class="profile-name"><%= @event.title %></h1>
+    <div class="profile-sub">
+      <%= l(@event.starts_at, format: "%a, %d %B %Y %H:%M") %>
+      &nbsp;·&nbsp; <%= @event.online? ? "Онлайн" : @event.address %>
+      &nbsp;·&nbsp; Организатор: <%= @event.organizer.try(:name) || @event.organizer.try(:email_address) %>
+    </div>
+
+    <div class="tags-list">
+      <span class="tag-pill"><%= @event.category.name %></span>
+      <span class="tag-pill">для новичков</span>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 10px;">
+    <% if @participation %>
+      <%= button_to "Вы идёте ✓", event_participation_path(@event), method: :delete, class: "btn btn--coral" %>
+    <% else %>
+      <%= button_to "Иду!", event_participation_path(@event), method: :post, class: "btn btn--coral" %>
+    <% end %>
+    <button class="btn btn--outline-coral" type="button">Поделиться</button>
+  </div>
+</div>
+
+<% unless Current.user %>
+  <div class="privacy-notice" style="margin: 20px 0;">
+    <%= link_to "Войди, чтобы записаться, обсуждать и организовывать вместе", new_session_path %>
+  </div>
+<% end %>
+
+<nav class="event-tabs">
+  <a href="#about" class="event-tabs__item--active">О событии</a>
+  <a href="#participants">Участники</a>
+  <a href="#organize">Организуем вместе</a>
+  <a href="#chat">Чат</a>
+  <a href="#feed">Лента</a>
+</nav>
+
+<div class="event-layout" id="about">
+  <div>
+    <h3 class="section-title" style="font-size: 18px;">О событии</h3>
+    <p style="font-size: 14px; line-height: 1.6; margin-bottom: 24px;">
+      <%= @event.description.presence || "Описание события скоро появится." %>
+    </p>
+
+    <h3 class="section-title" style="font-size: 18px;">Программа</h3>
+    <div style="font-size: 14px; line-height: 1.8; margin-bottom: 24px;">
+      <div><strong>19:00</strong> Сбор, знакомство</div>
+      <div><strong>19:30</strong> Основная часть</div>
+      <div><strong>21:00</strong> Общение и завершение</div>
+    </div>
+
+    <h3 class="section-title" style="font-size: 18px;">Организаторы</h3>
+    <div class="participants">
+      <div class="avatars"><span></span><span></span></div>
+      <span><%= @event.organizer.try(:name) || @event.organizer.try(:email_address) %></span>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="section-title" style="font-size: 18px;"><%= @event.participations_count %> участников</h3>
+    <div class="avatars" style="margin-bottom: 28px;">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <% unless @event.online? %>
+      <h3 class="section-title" style="font-size: 18px;">Карта</h3>
+      <div class="event-card__meta"><%= @event.address %></div>
+      <div class="map-placeholder"></div>
+    <% end %>
+  </div>
+</div>

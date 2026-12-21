@@ -1,0 +1,85 @@
+<section class="profile-head">
+  <div class="profile-head__left">
+    <div class="profile-avatar" style="height: 112px;"></div>
+    <div>
+      <h1 class="profile-name"><%= @user.try(:name) || "Илья Орлов" %></h1>
+      <div class="profile-sub">Москва &nbsp; Хамовники &nbsp; с нами с марта 2026</div>
+      <p class="profile-bio">Ищу компанию на настолки</p>
+      <div class="tags-list">
+        <% %w[настолки прогулки кофе кино].each do |tag| %>
+          <span class="tag-pill"><%= tag %></span>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-actions" style="width: 210px;">
+    <div style="display: flex; gap: 8px;">
+      <button class="btn btn--coral" style="flex: 1;">Жалоба</button>
+      <button class="btn btn--coral" style="flex: 1;">Блок</button>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button class="btn btn--outline-coral" style="flex: 1;">Написать</button>
+      <button class="btn btn--outline-coral" style="flex: 1;">Позвать</button>
+    </div>
+    <button class="btn btn--outline-coral btn--full">Подписаться</button>
+  </div>
+</section>
+
+<!-- 4 карточки статистики (2-е фото) -->
+<div class="stats-grid-4">
+  <div class="stat-card"><div class="stat-card__num">34</div><div class="stat-card__label">события</div></div>
+  <div class="stat-card"><div class="stat-card__num">86%</div><div class="stat-card__label">средняя явка</div></div>
+  <div class="stat-card"><div class="stat-card__num">4.8</div><div class="stat-card__label">рейтинг</div></div>
+  <div class="stat-card"><div class="stat-card__num">412</div><div class="stat-card__label">подписчиков</div></div>
+</div>
+
+<!-- У вас есть общее -->
+<h2 class="section-title">У вас есть общее</h2>
+<div class="common-bar">
+  <span>2 общих интереса</span>
+  <span>2 общих компании</span>
+  <span>были на 1 событии вместе</span>
+</div>
+
+<!-- Публичные события -->
+<section style="margin-bottom: 32px;">
+  <h2 class="section-title">Публичные события</h2>
+  <div class="grid-3">
+    <% @user.organized_events.limit(3).each do |event| %>
+      <div class="mini-card">
+        <div class="mini-card__cover"></div>
+        <div>
+          <h4 style="font-size: 15px; font-weight: 600;"><%= link_to event.title, event_path(event) %></h4>
+          <div class="event-card__meta"><%= l(event.starts_at, format: "%a %H:%M") %></div>
+          <div class="participants" style="margin-top: 8px;">
+            <div class="avatars"><span></span><span></span></div>
+            <span><%= event.participations_count %> участников</span>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<!-- Плашка приватности (2-е и 3-е фото) -->
+<div class="privacy-notice">
+  <div style="font-weight: 500;">Личный архив скрыт настройками приватности</div>
+  <div style="font-size: 11px; margin-top: 2px;">Этот человек показывает только публичные события</div>
+</div>
+
+<!-- Благодарности (2-е фото) -->
+<section>
+  <h2 class="section-title">Благодарности</h2>
+  <div class="thanks-grid">
+    <% 2.times do %>
+      <div class="thanks-card">
+        <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--placeholder); shrink: 0;"></div>
+        <div>
+          <div style="font-weight: 600; font-size: 14px;">«С Ильёй легко: все четко и по-доброму»</div>
+          <div class="event-card__meta">Даша Кукушкина · Настолки на крыше · 13 июня 2026</div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>

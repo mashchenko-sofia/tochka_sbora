@@ -1,0 +1,29 @@
+.profile-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 32px; }
+.profile-head__left { display: flex; gap: 24px; }
+.profile-avatar { width: 112px; height: 130px; background: var(--placeholder); border-radius: var(--radius-md); }
+.profile-name { font-size: 28px; font-weight: 700; }
+.profile-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.tags-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tag-pill { border: 1px solid #9CA3AF; border-radius: var(--radius-pill); padding: 2px 12px; font-size: 12px; }
+
+.progress-box, .privacy-notice {
+  border: 1px solid rgba(255,107,74,0.5); border-radius: var(--radius-pill);
+  padding: 12px 24px; color: var(--coral); font-size: 13px; margin-bottom: 32px;
+}
+.progress-box { display: flex; align-items: center; gap: 16px; border-radius: var(--radius-md); }
+.progress-bar { flex: 1; height: 10px; background: #E5E7EB; border-radius: var(--radius-pill); overflow: hidden; }
+.progress-bar__fill { height: 100%; background: var(--coral); }
+
+.section-title { font-size: 22px; font-weight: 700; margin-bottom: 16px; }
+.mini-card { display: flex; gap: 14px; align-items: center; }
+.mini-card__cover { width: 120px; height: 86px; background: var(--placeholder); border-radius: var(--radius-md); flex-shrink: 0; }
+.mini-card__cover--sm { width: 68px; height: 52px; border-radius: 12px; }
+
+/* Форма входа / регистрации */
+.auth-card {
+  max-width: 420px; margin: 40px auto; background: rgba(255,255,255,0.75);
+  border-radius: var(--radius-md); padding: 32px;
+}
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 13px; margin-bottom: 6px; font-weight: 500; }
+.form-input { width: 100%; padding: 10px 14px; border: 1px solid #D1D5DB; border-radius: 12px; font-size: 14px; background: #fff; }

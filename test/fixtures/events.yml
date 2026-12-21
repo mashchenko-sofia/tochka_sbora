@@ -1,0 +1,29 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  slug: MyString
+  description: MyText
+  starts_at: 2026-12-21 11:23:17
+  ends_at: 2026-12-21 11:23:17
+  address: MyString
+  organizer: one
+  category: one
+  status: 1
+  visibility: 1
+  capacity: 1
+  online: false
+
+two:
+  title: MyString
+  slug: MyString
+  description: MyText
+  starts_at: 2026-12-21 11:23:17
+  ends_at: 2026-12-21 11:23:17
+  address: MyString
+  organizer: two
+  category: two
+  status: 1
+  visibility: 1
+  capacity: 1
+  online: false

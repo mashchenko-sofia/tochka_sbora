@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  description: MyText
+  city: MyString
+  rating: 9.99
+  members_count: 1
+  category: one
+  organizer: one
+
+two:
+  title: MyString
+  description: MyText
+  city: MyString
+  rating: 9.99
+  members_count: 1
+  category: two
+  organizer: two

@@ -1,0 +1,34 @@
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+.switcher { display: inline-flex; border: 1px solid var(--navy); border-radius: var(--radius-pill); padding: 2px; }
+.switcher__tab { padding: 5px 20px; border-radius: var(--radius-pill); font-size: 14px; color: var(--navy); }
+.switcher__tab--active { background-color: var(--navy); color: #fff; font-weight: 500; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-select { border: 1px solid #D1D5DB; border-radius: var(--radius-pill); padding: 6px 16px; font-size: 12px; background: #fff; color: var(--ink); }
+.filter-reset { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #D1D5DB; background: #fff; display: inline-flex; align-items: center; justify-content: center; }
+
+.categories { display: flex; gap: 24px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 28px; border-bottom: 1px solid var(--border); white-space: nowrap; font-size: 14px; }
+.categories__link--active { color: var(--coral); text-decoration: underline; text-underline-offset: 6px; font-weight: 500; }
+
+.event-card__cover { aspect-ratio: 16/10; background: var(--placeholder); border-radius: var(--radius-md); padding: 12px; display: flex; justify-content: space-between; align-items: flex-start; }
+.event-card__tag { background: rgba(255,255,255,0.9); font-size: 12px; padding: 4px 12px; border-radius: var(--radius-pill); }
+.event-card__title { font-size: 16px; font-weight: 600; margin-top: 12px; }
+.event-card__meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.event-card__footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+
+.group-card { display: flex; gap: 14px; align-items: flex-start; }
+.group-card__cover { width: 112px; height: 112px; background: var(--placeholder); border-radius: var(--radius-md); flex-shrink: 0; }
+.group-card__city { font-size: 11px; color: var(--muted); }
+.group-card__title { font-size: 15px; font-weight: 600; margin: 4px 0; }
+.group-card__desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+
+/* Страница одной компании (/groups/:id) */
+.group-hero { display: flex; gap: 28px; align-items: flex-start; justify-content: space-between; margin-bottom: 32px; }
+.group-hero__cover { width: 160px; height: 160px; background: var(--placeholder); border-radius: var(--radius-md); flex-shrink: 0; }
+.group-hero__info { flex: 1; }
+.group-hero__title { font-size: 30px; font-weight: 700; margin: 6px 0 10px; }
+
+.participants { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.avatars { display: flex; }
+.avatars span { width: 22px; height: 22px; border-radius: 50%; background: #BDBDBD; border: 2px solid var(--cream); margin-left: -8px; }
+.avatars span:first-child { margin-left: 0; background: #8E8E93; }

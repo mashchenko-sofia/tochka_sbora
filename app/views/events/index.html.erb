@@ -1,0 +1,118 @@
+<div class="toolbar">
+  <div class="switcher">
+    <%= link_to "события", events_path, class: "switcher__tab switcher__tab--active" %>
+    <%= link_to "компании", groups_path, class: "switcher__tab" %>
+  </div>
+
+  <!-- Форма выпадающих фильтров -->
+  <%= form_with url: events_path, method: :get, data: { turbo_frame: "events_list", turbo_action: "advance" }, class: "filters" do |f| %>
+    <%= hidden_field_tag :category, params[:category] if params[:category].present? %>
+    <%= hidden_field_tag :q, params[:q] if params[:q].present? %>
+
+    <!-- Кнопка сброса всех фильтров -->
+    <%= link_to "✕", events_path(category: params[:category], q: params[:q]),
+          title: "Сбросить фильтры",
+          class: "filter-reset",
+          style: "display: inline-flex; align-items: center; justify-content: center;" %>
+
+    <%= f.select :day,
+          options_for_select([
+            ["любой день", ""],
+            ["сегодня", "today"],
+            ["завтра", "tomorrow"],
+            ["на выходных", "weekend"],
+            ["на этой неделе", "week"]
+          ], params[:day]),
+          {},
+          class: "filter-select",
+          onchange: "this.form.requestSubmit()" %>
+
+    <%= f.select :size,
+          options_for_select([
+            ["любой размер", ""],
+            ["до 10 человек", "small"],
+            ["11–30 человек", "medium"],
+            ["большая компания (30+)", "large"]
+          ], params[:size]),
+          {},
+          class: "filter-select",
+          onchange: "this.form.requestSubmit()" %>
+
+    <%= f.select :format_type,
+          options_for_select([
+            ["любой формат", ""],
+            ["офлайн", "offline"],
+            ["онлайн", "online"]
+          ], params[:format_type]),
+          {},
+          class: "filter-select",
+          onchange: "this.form.requestSubmit()" %>
+  <% end %>
+</div>
+
+<!-- Категории (сохраняют выбранные фильтры и поиск при переключении) -->
+<nav class="categories">
+  <% filter_params = params.permit(:q, :day, :size, :format_type) %>
+
+  <%= link_to "Все группы", events_path(filter_params),
+        class: "categories__link #{'categories__link--active' if params[:category].blank?}" %>
+
+  <% @categories.each do |cat| %>
+    <%= link_to cat.name, events_path(filter_params.merge(category: cat.to_param)),
+          class: "categories__link #{'categories__link--active' if params[:category] == cat.to_param}" %>
+  <% end %>
+</nav>
+
+<!-- Обновляемая лента карточек -->
+<%= turbo_frame_tag "events_list" do %>
+  <% if params[:q].present? || params[:day].present? || params[:size].present? || params[:format_type].present? %>
+    <div style="margin-bottom: 16px; display: flex; align-items: center; gap: 12px;">
+      <span class="event-card__meta">Найдено событий: <%= @events.size %></span>
+      <%= link_to "Сбросить всё ✕", events_path(category: params[:category]), class: "btn btn--outline-coral" %>
+    </div>
+  <% end %>
+
+  <% if @events.any? %>
+    <div class="grid-3">
+      <% @events.each do |event| %>
+        <article class="event-card">
+          <div class="event-card__cover">
+            <span class="event-card__tag">
+              <%= event.online? ? "онлайн" : event.category.name %>
+            </span>
+            <button class="event-card__bookmark" type="button">🔖</button>
+          </div>
+
+          <h3 class="event-card__title">
+            <%= link_to event.title, event_path(event), data: { turbo_frame: "_top" } %>
+          </h3>
+
+          <div class="event-card__meta">
+            <%= l(event.starts_at, format: "%d %b %Y, %H:%M") %>
+            <%= "· #{event.address}" if event.address.present? && !event.online? %>
+          </div>
+
+          <div class="event-card__meta">
+            от <%= event.organizer.try(:name) || event.organizer.try(:email_address) %>
+          </div>
+
+          <div class="event-card__footer">
+            <div class="participants">
+              <div class="avatars"><span></span><span></span><span></span></div>
+              <span><%= event.participations_count %> участников</span>
+            </div>
+
+            <%= button_to "Иду!", event_participation_path(event), method: :post, data: { turbo_frame: "_top" }, class: "btn btn--outline-coral" %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="event-card__meta">По выбранным фильтрам событий не найдено.</p>
+  <% end %>
+<% end %>
+
+
+<div class="load-more">
+  <button class="btn btn--outline-coral">Ещё</button>
+</div>

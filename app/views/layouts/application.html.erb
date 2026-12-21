@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <title>Точка сбора — Найди свою компанию</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "variables", "layout", "catalog", "profile", "pages", "data-turbo-track": "reload" %>
+    # <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>   
+    <header class="header">
+      <div class="container header__inner">
+        <%= link_to root_path, class: "logo" do %>
+          <span class="logo__dot"></span>
+          <span>Точка сбора</span>
+        <% end %>
+
+        <%= form_with url: events_path, method: :get, class: "search-form" do |f| %>
+          <%= f.text_field :q, value: params[:q], placeholder: "Поиск", class: "search-form__input" %>
+          <button type="submit" class="search-form__btn">🔍</button>
+        <% end %>
+
+        <% if Current.user %>
+          <!-- ВАРИАНТ 1: ПОЛЬЗОВАТЕЛЬ ВОШЕЛ В АККАУНТ -->
+          <div class="header__actions">
+            <a href="#">Москва 📍</a>
+            <a href="#" title="Закладки">🔖</a>
+            <a href="#" title="Избранное">🤍</a>
+            <a href="#" title="Уведомления">🔔</a>
+
+            <details class="user-menu">
+              <summary class="user-menu__trigger">👤</summary>
+              <div class="user-menu__dropdown">
+                <div class="user-menu__head">
+                  <div class="user-menu__avatar"></div>
+                  <div>
+                    <div class="user-menu__name">
+                      <%= Current.user.try(:name).presence || Current.user.email_address %>
+                    </div>
+                    <div class="user-menu__phone">
+                      <%= Current.user.try(:phone).presence || Current.user.email_address %>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="user-menu__list">
+                  <li><%= link_to "Мой профиль", profile_path %></li>
+                  <li><%= link_to "События", events_path %></li>
+                  <li><%= link_to "Компании", groups_path %></li>
+                  <li><%= link_to "Создать событие", new_event_path %></li>
+                </ul>
+
+                <%= button_to "Выйти из аккаунта", session_path, method: :delete, class: "btn btn--coral btn--full" %>
+              </div>
+            </details>
+          </div>
+        <% else %>
+          <!-- ВАРИАНТ 2: ГОСТЬ (НЕ АВТОРИЗОВАН) — как на 5-м и 6-м макетах -->
+          <div class="header__actions">
+            <%= link_to "События", events_path, style: "font-size: 13px;" %>
+            <%= link_to "Компании", groups_path, style: "font-size: 13px;" %>
+            <%= link_to "Войти", new_session_path, class: "btn btn--outline-white" %>
+            <%= link_to "Зарегистрироваться", new_registration_path, class: "btn btn--coral" %>
+          </div>
+        <% end %>
+      </div>
+    </header>
+
+
+    <main class="main">
+      <div class="container">
+        <%= yield %>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <div class="footer__brand">
+            <span class="logo__dot"></span>
+            <span>Точка сбора.<br>Найди свою компанию.</span>
+          </div>
+          <nav class="footer__nav">
+            <a href="#">О нас</a>
+            <a href="#">Помощь</a>
+            <a href="#">Правила</a>
+            <a href="#">Безопасность</a>
+            <a href="#">Для организаторов</a>
+          </nav>
+        </div>
+
+        <div class="footer__cols">
+          <div>
+            <div class="footer__col-title">Подпишись</div>
+            <ul class="footer__list">
+              <li><a href="#">Вконтакте</a></li>
+              <li><a href="#">Телеграмм</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer__col-title">Контакты</div>
+            <ul class="footer__list">
+              <li>tochka-sbora@mail.ru</li>
+              <li>+7 900 800-00-00</li>
+            </ul>
+            <div class="footer__copy">2026 Точка сбора</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
